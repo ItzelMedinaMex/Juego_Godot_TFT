@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3 uid="uid://1yhgq3ncnn8n"]
+
+[ext_resource type="Texture2D" uid="uid://cim6ryi88de8g" path="res://assets/Fondos/Menú_principal.png" id="1_03ubc"]
+[ext_resource type="Script" uid="uid://betf7ck0rtqcw" path="res://scenes/menu_principal/login.gd" id="1_n3l57"]
+[ext_resource type="Texture2D" uid="uid://e5p8h8upc23i" path="res://assets/Fondos/logo.png" id="2_cra4n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n3l57"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cra4n"]
+
+[node name="Login" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n3l57")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -156.0
+offset_top = -156.0
+offset_right = 797.0
+offset_bottom = 584.0
+texture = ExtResource("1_03ubc")
+
+[node name="Logo" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.76862746)
+position = Vector2(321, 78.000015)
+scale = Vector2(0.528751, 0.52)
+texture = ExtResource("2_cra4n")
+
+[node name="usernameTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 155.0
+offset_right = 381.0
+offset_bottom = 173.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_n3l57")
+text = "Nombre de usuario"
+
+[node name="LineEdit" type="LineEdit" parent="usernameTitle"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 25.0
+offset_right = 196.0
+offset_bottom = 51.0
+
+[node name="Password" type="Label" parent="."]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 215.0
+offset_right = 380.0
+offset_bottom = 239.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_n3l57")
+text = "Contraseña"
+
+[node name="LineEdit" type="LineEdit" parent="Password"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 25.0
+offset_right = 196.0
+offset_bottom = 51.0
+
+[node name="nuevaCuenta" type="Button" parent="."]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 314.0
+offset_right = 394.0
+offset_bottom = 341.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cra4n")
+text = "¿no tienes cuenta?"
+
+[node name="Ingresar" type="Button" parent="."]
+layout_mode = 0
+offset_left = 294.0
+offset_top = 283.0
+offset_right = 356.0
+offset_bottom = 309.0
+text = "Ingresar"
+
+[connection signal="pressed" from="nuevaCuenta" to="." method="_on_nueva_cuenta_pressed"]
+[connection signal="pressed" from="Ingresar" to="." method="_on_ingresar_pressed"]

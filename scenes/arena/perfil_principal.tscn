@@ -1,0 +1,62 @@
+[gd_scene load_steps=7 format=3 uid="uid://wmuf658bfq3y"]
+
+[ext_resource type="Script" uid="uid://bs5mhbhnxql00" path="res://scenes/perfil_principal.gd" id="1_j0pio"]
+[ext_resource type="Texture2D" uid="uid://6ue8lgak4edt" path="res://assets/Fondos/Menú principal.jpg" id="1_rcucb"]
+[ext_resource type="Script" uid="uid://cgbc5xgamhtno" path="res://scenes/arena/comenzar.gd" id="3_1cu42"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rcucb"]
+bg_color = Color(0.70980394, 0.85490197, 0.8901961, 0.42745098)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ql1u4"]
+bg_color = Color(0.70980394, 0.85490197, 0.8901961, 0.42745098)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j0pio"]
+bg_color = Color(0.70980394, 0.85490197, 0.8901961, 0.42745098)
+
+[node name="Perfil_Principal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j0pio")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -240.0
+offset_top = -68.0
+offset_right = 884.0
+offset_bottom = 584.0
+texture = ExtResource("1_rcucb")
+
+[node name="perfil" type="Button" parent="."]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 48.0
+offset_right = 228.0
+offset_bottom = 83.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_rcucb")
+text = "Perfil"
+
+[node name="Ranked" type="Button" parent="."]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 93.0
+offset_right = 230.0
+offset_bottom = 128.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_ql1u4")
+text = "Ranked
+"
+
+[node name="Comenzar" type="Button" parent="."]
+layout_mode = 0
+offset_left = 366.0
+offset_top = 210.0
+offset_right = 477.0
+offset_bottom = 238.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_j0pio")
+text = "Comenzar"
+script = ExtResource("3_1cu42")
+
+[connection signal="pressed" from="Comenzar" to="." method="_on_comenzar_pressed"]

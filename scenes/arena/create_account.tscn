@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0o15r8nxr8dn"]
+
+[ext_resource type="Texture2D" uid="uid://cim6ryi88de8g" path="res://assets/Fondos/Menú_principal.png" id="1_7ukm1"]
+[ext_resource type="Texture2D" uid="uid://e5p8h8upc23i" path="res://assets/Fondos/logo.png" id="2_nd2wa"]
+[ext_resource type="Script" uid="uid://c2e13aap8wpy" path="res://scenes/menu_principal/ingresar.gd" id="3_nd2wa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f0hh7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jg1e3"]
+
+[node name="Create_account" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -156.00003
+offset_top = -156.00002
+offset_right = 797.0
+offset_bottom = 584.0
+texture = ExtResource("1_7ukm1")
+
+[node name="Logo" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0.76862746)
+position = Vector2(320, 84.000015)
+scale = Vector2(0.528751, 0.52)
+texture = ExtResource("2_nd2wa")
+
+[node name="usernameTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 221.0
+offset_top = 41.0
+offset_right = 371.0
+offset_bottom = 59.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_f0hh7")
+text = "Nombre de usuario"
+
+[node name="LineEdit" type="LineEdit" parent="usernameTitle"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 27.0
+offset_right = 198.0
+offset_bottom = 53.0
+
+[node name="Password" type="Label" parent="."]
+layout_mode = 0
+offset_left = 229.0
+offset_top = 171.0
+offset_right = 379.0
+offset_bottom = 195.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jg1e3")
+text = "Contraseña"
+
+[node name="LineEdit" type="LineEdit" parent="Password"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 25.0
+offset_right = 196.0
+offset_bottom = 51.0
+
+[node name="Correo_electrónico" type="Label" parent="."]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 109.0
+offset_right = 376.0
+offset_bottom = 133.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_f0hh7")
+text = "Correo electrónico"
+
+[node name="LineEdit" type="LineEdit" parent="Correo_electrónico"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 27.0
+offset_right = 198.0
+offset_bottom = 53.0
+
+[node name="Ingresar" type="Button" parent="."]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 234.0
+offset_right = 347.0
+offset_bottom = 260.0
+text = "Ingresar"
+script = ExtResource("3_nd2wa")
